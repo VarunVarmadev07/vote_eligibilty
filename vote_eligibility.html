@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Eligibility</title>
+    <style>
+        body{
+            height: 50vh;
+            display: flex;                     
+            justify-content: center;           
+            align-items: center;             
+            margin: 0;
+            background-color: rgb(239, 245, 251);
+            }
+        
+        .card{
+            width: 350px;
+            height: 100px;
+            border: 1px solid black;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        dd{
+            margin-left: 160px;
+            margin-top: -15px;
+        }
+    </style>
+    <script>
+        function verifyChange(){
+            var age = document.getElementById('txtAge').value;
+            if(age >= 18){
+                document.getElementById('result').innerHTML = "You are eligible to vote".fontcolor("green").fontsize(3)
+            }
+            else if(age == ''){
+                document.getElementById('result').innerHTML = "Please enter your age".fontcolor("darkblue").fontsize(3)
+            }
+            
+            else{
+                document.getElementById('result').innerHTML = "You are not eligible to vote".fontcolor("red").fontsize(3)
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="card">
+        <dl>
+            <dt> Please Enter your age: </dt>
+            <dd> <input type="text" id="txtAge"></dd>
+            <button onclick="verifyChange()"> Check </button>
+            <p id="result"></p>
+        </dl>
+</div>  
+</body>
+</html>
